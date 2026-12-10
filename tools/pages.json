@@ -1,0 +1,485 @@
+[
+ {
+  "path": "404.html",
+  "area": "info",
+  "page": "notfound",
+  "role": "",
+  "title": "Page introuvable"
+ },
+ {
+  "path": "admin/categories.html",
+  "area": "admin",
+  "page": "categories",
+  "role": "admin",
+  "title": "Catégories"
+ },
+ {
+  "path": "admin/clients.html",
+  "area": "admin",
+  "page": "clients",
+  "role": "admin",
+  "title": "Clients"
+ },
+ {
+  "path": "admin/commande-detail.html",
+  "area": "admin",
+  "page": "detail",
+  "role": "admin",
+  "title": "Détail de la commande"
+ },
+ {
+  "path": "admin/commandes.html",
+  "area": "admin",
+  "page": "commandes",
+  "role": "admin",
+  "title": "Commandes"
+ },
+ {
+  "path": "admin/dashboard.html",
+  "area": "admin",
+  "page": "dashboard",
+  "role": "admin",
+  "title": "Dashboard"
+ },
+ {
+  "path": "admin/journal.html",
+  "area": "admin",
+  "page": "journal",
+  "role": "admin",
+  "title": "Journal"
+ },
+ {
+  "path": "admin/livreurs.html",
+  "area": "admin",
+  "page": "livreurs",
+  "role": "admin",
+  "title": "Livreurs"
+ },
+ {
+  "path": "admin/messages.html",
+  "area": "admin",
+  "page": "messages",
+  "role": "admin",
+  "title": "Messages"
+ },
+ {
+  "path": "admin/notifications.html",
+  "area": "admin",
+  "page": "notifications",
+  "role": "admin",
+  "title": "Notifications"
+ },
+ {
+  "path": "admin/paiements.html",
+  "area": "admin",
+  "page": "paiements",
+  "role": "admin",
+  "title": "Paiements"
+ },
+ {
+  "path": "admin/parametres.html",
+  "area": "admin",
+  "page": "parametres",
+  "role": "admin",
+  "title": "Paramètres"
+ },
+ {
+  "path": "admin/produits.html",
+  "area": "admin",
+  "page": "produits",
+  "role": "admin",
+  "title": "Produits"
+ },
+ {
+  "path": "admin/statistiques.html",
+  "area": "admin",
+  "page": "statistiques",
+  "role": "admin",
+  "title": "Statistiques"
+ },
+ {
+  "path": "admin/utilisateurs.html",
+  "area": "admin",
+  "page": "utilisateurs",
+  "role": "admin",
+  "title": "Utilisateurs"
+ },
+ {
+  "path": "admin/vendeurs.html",
+  "area": "admin",
+  "page": "vendeurs",
+  "role": "admin",
+  "title": "Vendeurs"
+ },
+ {
+  "path": "apropos.html",
+  "area": "info",
+  "page": "apropos",
+  "role": "",
+  "title": "À propos"
+ },
+ {
+  "path": "boutique/accueil.html",
+  "area": "boutique",
+  "page": "accueil",
+  "role": "",
+  "title": "Accueil"
+ },
+ {
+  "path": "boutique/catalogue.html",
+  "area": "boutique",
+  "page": "catalogue",
+  "role": "",
+  "title": "Catalogue"
+ },
+ {
+  "path": "boutique/categories.html",
+  "area": "boutique",
+  "page": "categories",
+  "role": "",
+  "title": "Catégories"
+ },
+ {
+  "path": "boutique/commande-whatsapp.html",
+  "area": "boutique",
+  "page": "whatsapp",
+  "role": "",
+  "title": "Commande WhatsApp"
+ },
+ {
+  "path": "boutique/confirmation.html",
+  "area": "boutique",
+  "page": "confirmation",
+  "role": "",
+  "title": "Confirmation"
+ },
+ {
+  "path": "boutique/creneau.html",
+  "area": "boutique",
+  "page": "creneau",
+  "role": "",
+  "title": "Choix du créneau"
+ },
+ {
+  "path": "boutique/historique.html",
+  "area": "boutique",
+  "page": "historique",
+  "role": "",
+  "title": "Historique"
+ },
+ {
+  "path": "boutique/paiement.html",
+  "area": "boutique",
+  "page": "paiement",
+  "role": "",
+  "title": "Paiement"
+ },
+ {
+  "path": "boutique/panier.html",
+  "area": "boutique",
+  "page": "panier",
+  "role": "",
+  "title": "Panier"
+ },
+ {
+  "path": "boutique/produit.html",
+  "area": "boutique",
+  "page": "produit",
+  "role": "",
+  "title": "Produit"
+ },
+ {
+  "path": "boutique/recherche.html",
+  "area": "boutique",
+  "page": "recherche",
+  "role": "",
+  "title": "Recherche"
+ },
+ {
+  "path": "boutique/suivi.html",
+  "area": "boutique",
+  "page": "suivi",
+  "role": "",
+  "title": "Suivi de commande"
+ },
+ {
+  "path": "client/adresses.html",
+  "area": "client",
+  "page": "adresses",
+  "role": "client",
+  "title": "Adresses"
+ },
+ {
+  "path": "client/commande-detail.html",
+  "area": "client",
+  "page": "detail",
+  "role": "client",
+  "title": "Détail de la commande"
+ },
+ {
+  "path": "client/commandes.html",
+  "area": "client",
+  "page": "commandes",
+  "role": "client",
+  "title": "Commandes"
+ },
+ {
+  "path": "client/dashboard.html",
+  "area": "client",
+  "page": "dashboard",
+  "role": "client",
+  "title": "Tableau de bord"
+ },
+ {
+  "path": "client/favoris.html",
+  "area": "client",
+  "page": "favoris",
+  "role": "client",
+  "title": "Favoris"
+ },
+ {
+  "path": "client/modifier-profil.html",
+  "area": "client",
+  "page": "modifier",
+  "role": "client",
+  "title": "Modifier le profil"
+ },
+ {
+  "path": "client/notifications.html",
+  "area": "client",
+  "page": "notifications",
+  "role": "client",
+  "title": "Notifications"
+ },
+ {
+  "path": "client/paiements.html",
+  "area": "client",
+  "page": "paiements",
+  "role": "client",
+  "title": "Paiements et reçus"
+ },
+ {
+  "path": "client/parametres.html",
+  "area": "client",
+  "page": "parametres",
+  "role": "client",
+  "title": "Paramètres"
+ },
+ {
+  "path": "client/profil.html",
+  "area": "client",
+  "page": "profil",
+  "role": "client",
+  "title": "Profil"
+ },
+ {
+  "path": "client/recu.html",
+  "area": "client",
+  "page": "recu",
+  "role": "client",
+  "title": "Reçu"
+ },
+ {
+  "path": "client/suivi.html",
+  "area": "client",
+  "page": "suivi",
+  "role": "client",
+  "title": "Suivi"
+ },
+ {
+  "path": "conditions-utilisation.html",
+  "area": "info",
+  "page": "conditions",
+  "role": "",
+  "title": "Conditions d’utilisation"
+ },
+ {
+  "path": "connexion.html",
+  "area": "auth",
+  "page": "connexion",
+  "role": "",
+  "title": "Connexion"
+ },
+ {
+  "path": "contact.html",
+  "area": "info",
+  "page": "contact",
+  "role": "",
+  "title": "Contact"
+ },
+ {
+  "path": "faq.html",
+  "area": "info",
+  "page": "faq",
+  "role": "",
+  "title": "FAQ"
+ },
+ {
+  "path": "index.html",
+  "area": "boutique",
+  "page": "accueil",
+  "role": "",
+  "title": "Accueil"
+ },
+ {
+  "path": "inscription.html",
+  "area": "auth",
+  "page": "inscription",
+  "role": "",
+  "title": "Inscription"
+ },
+ {
+  "path": "livreur/carte.html",
+  "area": "livreur",
+  "page": "carte",
+  "role": "livreur",
+  "title": "Carte"
+ },
+ {
+  "path": "livreur/dashboard.html",
+  "area": "livreur",
+  "page": "dashboard",
+  "role": "livreur",
+  "title": "Dashboard"
+ },
+ {
+  "path": "livreur/historique.html",
+  "area": "livreur",
+  "page": "historique",
+  "role": "livreur",
+  "title": "Historique"
+ },
+ {
+  "path": "livreur/livraisons.html",
+  "area": "livreur",
+  "page": "livraisons",
+  "role": "livreur",
+  "title": "Livraisons"
+ },
+ {
+  "path": "livreur/navigation.html",
+  "area": "livreur",
+  "page": "navigation",
+  "role": "livreur",
+  "title": "Navigation"
+ },
+ {
+  "path": "livreur/notifications.html",
+  "area": "livreur",
+  "page": "notifications",
+  "role": "livreur",
+  "title": "Notifications"
+ },
+ {
+  "path": "livreur/parametres.html",
+  "area": "livreur",
+  "page": "parametres",
+  "role": "livreur",
+  "title": "Paramètres"
+ },
+ {
+  "path": "livreur/profil.html",
+  "area": "livreur",
+  "page": "profil",
+  "role": "livreur",
+  "title": "Profil"
+ },
+ {
+  "path": "mentions-legales.html",
+  "area": "info",
+  "page": "mentions",
+  "role": "",
+  "title": "Mentions légales"
+ },
+ {
+  "path": "mot-de-passe-oublie.html",
+  "area": "auth",
+  "page": "oubli",
+  "role": "",
+  "title": "Mot de passe oublié"
+ },
+ {
+  "path": "politique-confidentialite.html",
+  "area": "info",
+  "page": "confidentialite",
+  "role": "",
+  "title": "Politique de confidentialité"
+ },
+ {
+  "path": "vendeur/commandes.html",
+  "area": "vendeur",
+  "page": "commandes",
+  "role": "vendeur",
+  "title": "Commandes"
+ },
+ {
+  "path": "vendeur/dashboard.html",
+  "area": "vendeur",
+  "page": "dashboard",
+  "role": "vendeur",
+  "title": "Dashboard"
+ },
+ {
+  "path": "vendeur/notifications.html",
+  "area": "vendeur",
+  "page": "notifications",
+  "role": "vendeur",
+  "title": "Notifications"
+ },
+ {
+  "path": "vendeur/parametres.html",
+  "area": "vendeur",
+  "page": "parametres",
+  "role": "vendeur",
+  "title": "Paramètres"
+ },
+ {
+  "path": "vendeur/portefeuille.html",
+  "area": "vendeur",
+  "page": "portefeuille",
+  "role": "vendeur",
+  "title": "Portefeuille"
+ },
+ {
+  "path": "vendeur/produit-ajouter.html",
+  "area": "vendeur",
+  "page": "ajouter",
+  "role": "vendeur",
+  "title": "Ajouter un produit"
+ },
+ {
+  "path": "vendeur/produit-modifier.html",
+  "area": "vendeur",
+  "page": "modifier",
+  "role": "vendeur",
+  "title": "Modifier un produit"
+ },
+ {
+  "path": "vendeur/produits.html",
+  "area": "vendeur",
+  "page": "produits",
+  "role": "vendeur",
+  "title": "Produits"
+ },
+ {
+  "path": "vendeur/revenus.html",
+  "area": "vendeur",
+  "page": "revenus",
+  "role": "vendeur",
+  "title": "Revenus"
+ },
+ {
+  "path": "vendeur/statistiques.html",
+  "area": "vendeur",
+  "page": "statistiques",
+  "role": "vendeur",
+  "title": "Statistiques"
+ },
+ {
+  "path": "vendeur/stock.html",
+  "area": "vendeur",
+  "page": "stock",
+  "role": "vendeur",
+  "title": "Stock"
+ }
+]

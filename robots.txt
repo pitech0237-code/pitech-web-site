@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /client/
+Disallow: /vendeur/
+Disallow: /livreur/
+Disallow: /admin/
+Disallow: /tools/
+
+Sitemap: https://pi-shop.pages.dev/sitemap.xml
