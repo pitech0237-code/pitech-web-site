@@ -2,13 +2,13 @@
 // Pages : réseau d'abord (4 s) puis cache ; ressources statiques : cache puis mise à jour ; données publiques de la boutique :
 // réseau d'abord (3,5 s) puis dernière version reçue ; photos des produits : cache d'abord. Écritures et données privées : jamais interceptées.
 // Tous les chemins sont relatifs à l'emplacement du site (racine d'un domaine ou sous-dossier).
-const V = 'pishop-v4.3';                                   // coque de l'application (changer à chaque publication)
+const V = 'pishop-v4.4';                                   // coque de l'application (changer à chaque publication)
 const IMG = 'pishop-img', API = 'pishop-api', LIB = 'pishop-lib';   // caches conservés d'une version à l'autre
 const KEEP = [V, IMG, API, LIB];
 const U = p => new URL(p, self.registration.scope).href;
 // Précache minimal (clients de la boutique) : les écrans des autres rôles sont mis en cache à la première visite
 const PRE = ['', 'offline.html', 'manifest.json',
-  'assets/css/main.css', 'assets/fonts/is-400.woff2', 'assets/fonts/is-600.woff2', 'assets/fonts/is-700.woff2', 'assets/fonts/wix-700.woff2', 'assets/fonts/mono-600.woff2', 'assets/js/theme.js', 'assets/js/main.js', 'assets/js/config.js', 'assets/js/db.js', 'assets/js/core.js', 'assets/js/ui.js',
+  'assets/css/main.css', 'assets/fonts/is-400.woff2', 'assets/fonts/is-600.woff2', 'assets/fonts/is-700.woff2', 'assets/fonts/wix-700.woff2', 'assets/fonts/mono-600.woff2', 'assets/js/theme.js', 'assets/js/main.js', 'assets/js/config.js', 'assets/js/db.js', 'assets/vendor/supabase.js', 'assets/js/core.js', 'assets/js/ui.js',
   'assets/js/pages/boutique.js', 'assets/js/pages/auth.js', 'assets/images/logo.png', 'assets/images/produit.svg', 'assets/icons/icon-192.png'];
 // Données publiques de la boutique : disponibles hors connexion (dernière version reçue)
 const PUBLIC_API = /^\/rest\/v1\/(v_produits|v_produit_detail|v_nouveautes|v_promotions|v_meilleures_ventes|v_avis|categories|marques)(\?|$)/;

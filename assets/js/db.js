@@ -11,7 +11,7 @@ export const ident = v => String(v).includes('@') ? { email: String(v).trim().to
 
 // Client Supabase créé une seule fois (promesse partagée) ; version figée pour éviter une mise à jour surprise en production
 let sbp;
-const S = () => { if (!CONFIGURED) return Promise.reject(new Error('Site non configuré : renseignez SUPABASE_URL et SUPABASE_ANON_KEY dans assets/js/config.js')); return sbp || (sbp = import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm').then(m => m.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } }))); };
+const S = () => { if (!CONFIGURED) return Promise.reject(new Error('Site non configuré : renseignez SUPABASE_URL et SUPABASE_ANON_KEY dans assets/js/config.js')); return sbp || (sbp = import('../vendor/supabase.js').then(m => m.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } }))); };
 // Message lisible quand le réseau est coupé ou trop lent
 const friendly = m => /fetch|network|load failed|abort|timeout/i.test(m || '') ? 'Connexion indisponible : vérifiez votre réseau et réessayez' : m;
 const noErr = r => { if (r?.erreur) throw new Error(r.erreur); return r; };
