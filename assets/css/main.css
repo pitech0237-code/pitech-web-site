@@ -566,3 +566,6 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;min-
 .drawer nav{left:0;right:auto;padding-top:4.5rem}
 .drawer[open] nav{transform:none}
 .drawer>.btn{position:absolute;z-index:1;top:1rem;left:1rem;background:var(--cd)}
+
+/* Bouton Fermer toujours lisible */
+.drawer>.btn.btn,.drawer>.btn.btn:hover,.drawer>.btn.btn:focus{background:var(--cd);color:var(--tx)}
