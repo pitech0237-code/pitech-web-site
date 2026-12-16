@@ -1,0 +1,33 @@
+# Sauvegarde automatique chaque nuit : base + comptes + fichiers, chiffrées, conservées 30 jours comme « artefact » GitHub.
+# ATTENTION : le dépôt doit être PRIVÉ (les sauvegardes contiennent les données des clients).
+# Secrets à créer (Settings > Secrets and variables > Actions) :
+#   DATABASE_URL         adresse « Session pooler » de Supabase (IPv4), avec le mot de passe de la base
+#   SUPABASE_URL         https://xxxx.supabase.co
+#   SUPABASE_SERVICE_KEY clé « service_role » (Project Settings > API)
+#   BACKUP_PASSPHRASE    mot de passe de chiffrement : GARDEZ-LE ailleurs, sans lui la sauvegarde est illisible
+name: Sauvegarde
+on:
+  schedule: [{ cron: '30 2 * * *' }]      # 02h30 UTC tous les jours
+  workflow_dispatch:                      # lancement manuel possible
+jobs:
+  sauvegarde:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Client PostgreSQL 17 (doit être au moins aussi récent que le serveur Supabase)
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update && sudo apt-get install -y postgresql-client-17
+      - name: Sauvegarde
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: ./tools/sauvegarde.sh sauvegarde/courante
+      - name: Chiffrement
+        env: { BACKUP_PASSPHRASE: '${{ secrets.BACKUP_PASSPHRASE }}' }
+        run: tar czf - -C sauvegarde courante | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:BACKUP_PASSPHRASE -out sauvegarde.tar.gz.enc
+      - uses: actions/upload-artifact@v4
+        with: { name: sauvegarde-pishop, path: sauvegarde.tar.gz.enc, retention-days: 30 }

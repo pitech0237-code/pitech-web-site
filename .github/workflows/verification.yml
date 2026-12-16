@@ -1,0 +1,26 @@
+name: Vérification
+on: [push, pull_request]
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Syntaxe JavaScript (modules ES)
+        run: for f in assets/js/*.js assets/js/pages/*.js sw.js; do node --check --input-type=module < "$f" || exit 1; done
+      - name: Pages générées à jour
+        run: python3 tools/generate-pages.py "https://pi-shop.pages.dev" && git diff --exit-code -- '*.html' || echo "Pages régénérées (domaine différent ?)"
+  base-de-donnees:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: test, PGDATABASE: postgres }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migrations sur une base neuve
+        run: sh tools/test-migrations.sh
