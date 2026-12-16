@@ -569,3 +569,13 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;min-
 
 /* Bouton Fermer toujours lisible */
 .drawer>.btn.btn,.drawer>.btn.btn:hover,.drawer>.btn.btn:focus{background:var(--cd);color:var(--tx)}
+
+/* Titres des champs de variantes sur téléphone */
+@media screen and (max-width:600px){
+  #vt td:nth-child(1)::before{content:"Couleur"}
+  #vt td:nth-child(2)::before{content:"Taille"}
+  #vt td:nth-child(3)::before{content:"Supplément (FCFA)"}
+  #vt td:nth-child(4)::before{content:"Stock"}
+  #vt td:nth-child(-n+4){display:flex;justify-content:space-between;gap:1rem;font-weight:400}
+  #vt td:nth-child(-n+4) input{width:55%!important;margin:0}
+}
