@@ -21,7 +21,15 @@ export const pages = {
     M().innerHTML = `<h1>${esc(v?.boutique || 'Ma boutique')}</h1>${stats([['Commandes en cours', c.filter(x => OPEN.includes(x.statut)).length], ['Produits actifs', p.filter(x => x.actif).length], [`Stock faible (< ${LOW})`, low], ['Articles vendus', p.reduce((s, x) => s + x.ventes, 0)], ['Note moyenne', n ? `${note} / 5 (${n} avis)` : note]])}<div class=ac><a class=btn href="produit-ajouter.html">+ Ajouter un produit</a><a class="btn o" href="commandes.html">Voir les commandes</a></div>`;
   },
   produits({ user }) {
-    crud({ title: 'Mes produits', table: 'produits', del: true, addHref: 'produit-ajouter.html', rows: () => db.list('produits', { vendeur_id: user.id }), acts: r => [['m', 'Modifier', `produit-modifier.html?id=${encodeURIComponent(r.id)}`]], cols: [['Produit', r => prodCell(r, esc(r.titre))], ['Prix', r => fcfa(r.prix_promo || r.prix)], ['Stock', r => r.stock], ['Vendus', r => r.ventes], ['Note', r => r.nb_avis ? `${r.note_moyenne} (${r.nb_avis})` : '—'], ['Visible', r => r.actif ? 'Oui' : 'Non']] });
+    crud({ title: 'Mes produits', table: 'produits', del: true, addHref: 'produit-ajouter.html', rows: () => db.list('produits', { vendeur_id: user.id }), acts: r => [['m', 'Modifier', `produit-modifier.html?id=${encodeURIComponent(r.id)}`]], acts: r => r.actif === false ? [] : [['share', 'Partager']],
+      // Ouvre le menu de partage du téléphone (choix du groupe WhatsApp) ; à défaut, WhatsApp direct
+      on: { share: async p => {
+        const url = new URL('../boutique/produit.html?id=' + encodeURIComponent(p.id), location.href).href;
+        const text = `🛍️ ${p.titre}\nPrix : ${new Intl.NumberFormat('fr-FR').format(p.prix_promo || p.prix)} FCFA\nCommandez ici :`;
+        if (navigator.share) await navigator.share({ title: p.titre, text, url }).catch(e => { if (e.name !== 'AbortError') throw e; });
+        else location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+      } },
+      cols: [['Produit', r => prodCell(r, esc(r.titre))], ['Prix', r => fcfa(r.prix_promo || r.prix)], ['Stock', r => r.stock], ['Vendus', r => r.ventes], ['Note', r => r.nb_avis ? `${r.note_moyenne} (${r.nb_avis})` : '—'], ['Visible', r => r.actif ? 'Oui' : 'Non']] });
   },
   ajouter: ({ user }) => import('./vendeur-produit.js').then(m => m.productForm(user)),
   modifier: ({ user }) => import('./vendeur-produit.js').then(m => m.productForm(user, qs('id'))),
