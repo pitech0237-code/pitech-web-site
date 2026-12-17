@@ -579,3 +579,11 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;min-
   #vt td:nth-child(-n+4){display:flex;justify-content:space-between;gap:1rem;font-weight:400}
   #vt td:nth-child(-n+4) input{width:55%!important;margin:0}
 }
+
+/* Galerie produit : glissement horizontal, photo entière */
+.pd{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.pd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gal{min-width:0}
+.gal .vg{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal .vg img{flex:0 0 88%;width:88%;height:auto;aspect-ratio:4/5;max-height:65vh;object-fit:contain;scroll-snap-align:start}
+.gal .vg img:only-child{flex-basis:100%;width:100%}
