@@ -88,7 +88,7 @@ export async function shareProduct(p, invite = 'Regarde ce produit :') {
   }
   const file = shots.get(p.id), data = file && navigator.canShare?.({ files: [file] }) ? { files: [file], text: text + ' ' + url } : { title: p.titre, text, url };
   await navigator.share(data).catch(e => {
-    if (e.name === 'NotAllowedError') toast('Photo prête : touchez « Partager » à nouveau.');
+    if (e.name === 'NotAllowedError') toast('Photo prête : touchez l’icône de partage à nouveau.');
     else if (e.name !== 'AbortError') toast('Partage impossible sur cet appareil.');
   });
 }
