@@ -69,11 +69,33 @@ export const pcard = p => {
   const h = `${R}boutique/produit.html?id=${encodeURIComponent(p.id)}`, now = p.prix_actuel ?? (p.prix_promo || p.prix), old = p.ancien_prix ?? (p.prix_promo ? p.prix : 0);
   const off = old ? Math.round((old - now) * 100 / old) : 0, out = p.stock < 1;
   const meta = [p.note_moyenne > 0 ? `<span aria-label="Note ${p.note_moyenne} sur 5">★ ${Number(p.note_moyenne).toFixed(1)} (${p.nb_avis})</span>` : '', p.ventes > 0 ? `<span>${p.ventes} vendu${p.ventes > 1 ? 's' : ''}</span>` : ''].filter(Boolean).join(' · ');
-  return `<article class="card pc"><a href="${h}" class=pi>${off ? `<span class=tg>-${off} %</span>` : ''}${out ? '<span class="tg ou">Rupture</span>' : ''}<img loading=lazy decoding=async crossorigin=anonymous width=300 height=300 src="${esc(p.vignette || p.image || R + 'assets/images/produit.svg')}" alt="${esc(p.titre)}"></a><div class=pb><small class=mu>${esc(p.marque || p.lieu || '')}</small><h3>${esc(p.titre)}</h3><div><b>${fcfa(now)}</b>${old ? ` <s>${fcfa(old)}</s>` : ''}</div>${meta ? `<small class=mu>${meta}</small>` : ''}<div class=ac><a class="btn s" href="${h}">Voir</a></div></div></article>`;
+  return `<article class="card pc"><a href="${h}" class=pi>${off ? `<span class=tg>-${off} %</span>` : ''}${out ? '<span class="tg ou">Rupture</span>' : ''}<img loading=lazy decoding=async crossorigin=anonymous width=300 height=300 src="${esc(p.vignette || p.image || R + 'assets/images/produit.svg')}" alt="${esc(p.titre)}"></a><div class=pb><small class=mu>${esc(p.marque || p.lieu || '')}</small><h3>${esc(p.titre)}</h3><div><b>${fcfa(now)}</b>${old ? ` <s>${fcfa(old)}</s>` : ''}</div>${meta ? `<small class=mu>${meta}</small>` : ''}<div class=ac><a class="btn s" href="${h}">Voir</a><button class="btn s o" type=button data-share="${esc(p.id)}" data-titre="${esc(p.titre)}" data-prix="${now}" data-img="${esc(p.image || p.vignette || '')}" aria-label="Partager"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article>`;
 };
 
 // Miniature + nom, pour les listes de produits (p absent : produit supprimé, image par défaut)
 export const prodCell = (p, label) => `<span class=prod><img loading=lazy decoding=async crossorigin=anonymous width=56 height=56 alt="" src="${esc(p?.vignette || p?.image || R + 'assets/images/produit.svg')}"><span>${label}</span></span>`;
+
+/* ---------- Partage d'un produit (photo jointe si le téléphone l'accepte) ---------- */
+const shots = new Map();   // photos déjà téléchargées
+export async function shareProduct(p, invite = 'Regarde ce produit :') {
+  const url = new URL(`${R}boutique/produit.html?id=${encodeURIComponent(p.id)}`, location.href).href;
+  const text = `🛍️ ${p.titre}\nPrix : ${new Intl.NumberFormat('fr-FR').format(p.prix)} FCFA\n${invite}`;
+  if (!navigator.share) { location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url); return; }
+  if (p.image && !shots.has(p.id)) {
+    toast('Préparation de la photo…');
+    const b = await fetch(p.image).then(r => r.ok ? r.blob() : null).catch(() => null);
+    if (b?.type.startsWith('image/')) shots.set(p.id, new File([b], 'produit.' + (b.type.split('/')[1] || 'jpg'), { type: b.type }));
+  }
+  const file = shots.get(p.id), data = file && navigator.canShare?.({ files: [file] }) ? { files: [file], text: text + ' ' + url } : { title: p.titre, text, url };
+  await navigator.share(data).catch(e => {
+    if (e.name === 'NotAllowedError') toast('Photo prête : touchez « Partager » à nouveau.');
+    else if (e.name !== 'AbortError') toast('Partage impossible sur cet appareil.');
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-share]');
+  if (b) shareProduct({ id: b.dataset.share, titre: b.dataset.titre, prix: +b.dataset.prix, image: b.dataset.img });
+});
 
 /* ---------- Habillage ---------- */
 export const NAV = {
@@ -152,12 +174,15 @@ export async function boot() {
   const norm = s => s.replace(/\.html$/, '').replace(/\/index$/, '/') || '/', here = norm(location.pathname);
   const on = h => norm(new URL(h, location.href).pathname) === here;
   const hd = $('#hd'), nv = $('#nv'), ft = $('#ft');
-  hd.innerHTML = `${user ? `<button class=ic type=button id=mo aria-label="Ouvrir le menu" aria-haspopup=dialog><svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>` : ''}<a class=lg href="${R}"><img src="${R}assets/images/logo.png" alt="" width=26 height=26>Pi-Shop</a><span class=sp></span>${user && user.role !== 'client' ? `<span class="bd rl">${{ vendeur: 'Vendeur', livreur: 'Livreur', admin: 'Admin' }[user.role] || ''}</span>` : ''}<button class=btn type=button id=in hidden aria-label="Installer l’application" style="padding:.3rem .6rem">${svg('dl')}</button><button class=ic type=button id=th aria-label="Mode clair ou sombre">${svg('moon')}</button>${user ? `<a class=ic href="${R}${user.role}/notifications.html" aria-label="Notifications">${svg('bell')}<i id=nc hidden>0</i></a>` : ''}<a class=ic href="${R}boutique/panier.html" aria-label="Panier">${svg('cart')}<i id=cc>0</i></a>${user ? '' : `<a class="btn s" href="${R}connexion.html">Connexion</a>`}`;
+  // Qui est connecté : photo (ou initiale) et rôle ; sans compte : mode visiteur
+  const role = { client: 'Client', vendeur: 'Vendeur', livreur: 'Livreur', admin: 'Admin' }[user?.role] || 'Visiteur';
+  const mine = user ? `${R}${user.role}/${['client', 'livreur'].includes(user.role) ? 'profil' : 'parametres'}.html` : '';
+  hd.innerHTML = `${user ? `<button class=ic type=button id=mo aria-label="Ouvrir le menu" aria-haspopup=dialog><svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>` : ''}<a class=lg href="${R}"><img src="${R}assets/images/logo.png" alt="" width=26 height=26>Pi-Shop</a><span class=sp></span><button class=btn type=button id=in hidden aria-label="Installer l’application" style="padding:.3rem .6rem">${svg('dl')}</button><button class=ic type=button id=th aria-label="Mode clair ou sombre">${svg('moon')}</button>${user ? `<a class=ic href="${R}${user.role}/notifications.html" aria-label="Notifications">${svg('bell')}<i id=nc hidden>0</i></a>` : ''}<a class=ic href="${R}boutique/panier.html" aria-label="Panier">${svg('cart')}<i id=cc>0</i></a>${user ? `<a class=me href="${mine}" aria-label="Mon profil (${role})">${avatar(user, 32)}<small>${role}</small></a>` : `<span class=me><a class="btn s" href="${R}connexion.html">Connexion</a><small>${role}</small></span>`}`;
   nv.innerHTML = tabs.map(([h, l]) => `<a href="${h}"${on(h) ? ' class=on aria-current=page' : ''}>${l}</a>`).join('');
   if (user) {
     // Menu latéral gauche : les pages de l’espace du compte, puis « Quitter »
     const dr = document.createElement('dialog'); dr.className = 'drawer'; dr.setAttribute('aria-label', 'Menu');
-    dr.innerHTML = `<button class="btn s o" type=button id=mc>Fermer</button><nav>${[[R, 'Accueil'], ...(NAV[user.role] || []).map(([f, l]) => [`${R}${user.role}/${f}.html`, l])].map(([h, l]) => `<a href="${h}"${on(h) ? ' class=on aria-current=page' : ''}>${l}</a>`).join('')}</nav><button class=btn type=button id=lo>Quitter</button>`;
+    dr.innerHTML = `<button class="btn s o" type=button id=mc>Fermer</button><nav>${[[R, 'Accueil'], ...(NAV[user.role] || []).map(([f, l]) => [`${R}${user.role}/${f}.html`, l])].map(([h, l]) => `<a href="${h}"${on(h) ? ' class=on aria-current=page' : ''}>${l}</a>`).join('')}<div class=qui><a class=me href="${mine}">${avatar(user, 44)}<span><b>${esc(user.nom || 'Mon compte')}</b><small>${role}</small></span></a><button class=btn type=button id=lo>Quitter</button></div></nav>`;
     document.body.append(dr);
     $('#mo').onclick = () => dr.showModal();
     $('#mc').onclick = () => dr.close();

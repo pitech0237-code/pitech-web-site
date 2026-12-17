@@ -1,5 +1,5 @@
 // Espace vendeur : produits (photos, variantes), boutiques, stock, commandes, statistiques, revenus, portefeuille.
-import { $, C, R, db, esc, fcfa, fd, prodCell, toast, badge, qs, log } from '../core.js';
+import { $, C, R, db, esc, fcfa, fd, prodCell, shareProduct, toast, badge, qs, log } from '../core.js';
 import { proofUrl } from '../db.js';
 import { tbl, stats, bars, last7, localDay, crud, field, readForm, editor, settings, notifPage } from '../ui.js';
 const M = () => $('#main');
@@ -10,7 +10,6 @@ const data = async u => { const [l, c] = await Promise.all([db.list('lignes_comm
 // Variantes des produits du vendeur, regroupées par produit
 const variantsOf = async prods => { const l = prods.length ? await db.view('variantes', { in: { produit_id: prods.map(p => p.id) } }) : []; return l.reduce((o, v) => ((o[v.produit_id] ||= []).push(v), o), {}); };
 const LOW = 5;
-const shots = new Map();   // photos déjà téléchargées pour le partage
 // Produits du vendeur retrouvés par identifiant, pour afficher leur photo
 const prodsById = async u => Object.fromEntries((await db.list('produits', { vendeur_id: u.id })).map(p => [p.id, p]));
 
@@ -23,24 +22,7 @@ export const pages = {
   },
   produits({ user }) {
     crud({ title: 'Mes produits', table: 'produits', del: true, addHref: 'produit-ajouter.html', rows: () => db.list('produits', { vendeur_id: user.id }), acts: r => [...(r.actif === false ? [] : [['share', 'Partager']]), ['m', 'Modifier', `produit-modifier.html?id=${encodeURIComponent(r.id)}`]],
-      // Ouvre le menu de partage du téléphone (choix du groupe WhatsApp) ; à défaut, WhatsApp direct
-      on: { share: async p => {
-        const url = new URL('../boutique/produit.html?id=' + encodeURIComponent(p.id), location.href).href;
-        const text = `🛍️ ${p.titre}\nPrix : ${new Intl.NumberFormat('fr-FR').format(p.prix_promo || p.prix)} FCFA\nCommandez ici :`;
-        if (!navigator.share) { location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url); return; }
-        // Photo jointe si le téléphone l'accepte ; le lien va dans le texte pour ne pas être perdu
-        const src = p.image || p.vignette;
-        if (src && !shots.has(p.id)) {
-          toast('Préparation de la photo…');
-          const b = await fetch(src).then(r => r.ok ? r.blob() : null).catch(() => null);
-          if (b?.type.startsWith('image/')) shots.set(p.id, new File([b], 'produit.' + (b.type.split('/')[1] || 'jpg'), { type: b.type }));
-        }
-        const file = shots.get(p.id), data = file && navigator.canShare?.({ files: [file] }) ? { files: [file], text: text + ' ' + url } : { title: p.titre, text, url };
-        await navigator.share(data).catch(e => {
-          if (e.name === 'NotAllowedError') toast('Photo prête : touchez « Partager » à nouveau.');
-          else if (e.name !== 'AbortError') throw e;
-        });
-      } },
+      on: { share: p => shareProduct({ id: p.id, titre: p.titre, prix: p.prix_promo || p.prix, image: p.image || p.vignette }, 'Commandez ici :') },
       cols: [['Produit', r => prodCell(r, esc(r.titre))], ['Prix', r => fcfa(r.prix_promo || r.prix)], ['Stock', r => r.stock], ['Vendus', r => r.ventes], ['Note', r => r.nb_avis ? `${r.note_moyenne} (${r.nb_avis})` : '—'], ['Visible', r => r.actif ? 'Oui' : 'Non']] });
   },
   ajouter: ({ user }) => import('./vendeur-produit.js').then(m => m.productForm(user)),

@@ -603,3 +603,23 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;min-
 .sl{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .8rem;border:1px solid var(--outline-v);border-radius:var(--r)}
 .sl>span{display:flex;align-items:center;gap:.6rem}
 .sl.off{opacity:.45}
+
+/* Identité de l'utilisateur (en-tête et menu) */
+.me{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--tx)}
+.me small{font-size:.65rem;line-height:1;color:var(--mu)}
+.me .av{width:32px;height:32px;font-size:.9rem}
+.qui{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:auto;padding:.6rem}
+.qui .me{flex-direction:row;gap:.6rem;min-width:0;text-align:left}
+.qui .me .av{width:44px;height:44px;flex:none}
+.qui .me span:last-child{display:grid;min-width:0;overflow:hidden}
+.qui .me small{font-size:.8rem}
+.pc .ac{flex-wrap:wrap;gap:.35rem}
+@media(max-width:420px){.hd{gap:.1rem;padding-inline:.5rem}.hd .btn.s{padding:.3rem .5rem}}
+.drawer nav{overflow-y:auto}
+.drawer nav .qui{flex:none}
+.drawer nav .qui a.me{padding:0;background:none;color:var(--tx)}
+
+/* Partage : icône à côté de Voir */
+.pc .ac{display:flex;flex-wrap:nowrap}
+.pc .ac a.btn.s{flex:1;width:auto}
+.pc .ac button.btn.s{flex:none;width:44px;padding:0;justify-content:center;display:inline-flex;align-items:center}
