@@ -67,7 +67,14 @@ ${field({ k: 'zone', l: 'Zone de livraison', t: 'select', opts: zones.map(z => [
   $('#f-zone').onchange = dep; $('#f-taux').onchange = dep; dep();
   let pos = { lat: d.lat, lng: d.lng };
   await slotPicker($('#sp'), { date: d.date, sel: d.creneau_id });
-  $('#gps').onclick = () => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => { pos = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }; $('#gs').textContent = 'Position enregistrée ✔'; }, () => toast('Position refusée ou indisponible'), { enableHighAccuracy: true, timeout: 15000 }) : toast('GPS non supporté par ce navigateur');
+  $('#gps').onclick = () => {
+    if (!navigator.geolocation) return toast('GPS non supporté par ce navigateur');
+    const ok = p => { pos = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }; $('#gs').textContent = 'Position enregistrée ✔'; };
+    const ko = e => toast(e.code === 1 ? 'Position refusée : autorisez la localisation' : e.code === 3 ? 'GPS trop lent, réessayez dehors' : 'Position introuvable, activez la localisation');
+    $('#gs').textContent = 'Recherche de la position…';
+    // GPS précis d'abord ; s'il échoue, position approchée par le réseau
+    navigator.geolocation.getCurrentPosition(ok, e => e.code === 1 ? ko(e) : navigator.geolocation.getCurrentPosition(ok, x => { $('#gs').textContent = ''; ko(x); }, { timeout: 30000, maximumAge: 600000 }), { enableHighAccuracy: true, timeout: 12000 });
+  };
   const ad = $('#ad'); if (ad) ad.onchange = () => { const a = adr.find(x => x.id === ad.value); if (a) { $('#f-adresse').value = a.adresse; if (a.zone) $('#f-zone').value = a.zone; pos = { lat: a.lat, lng: a.lng }; $('#gs').textContent = a.lat ? 'Position enregistrée ✔' : ''; } };
   $('#ck').onsubmit = async e => {
     e.preventDefault(); const f = e.target;
