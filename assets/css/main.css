@@ -597,3 +597,9 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;min-
   .pc b{font-size:1rem}
   .pc s{font-size:.75rem}
 }
+
+/* Créneaux de livraison : un par ligne */
+.slots{display:grid;gap:.5rem;margin:.5rem 0 1rem}
+.sl{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .8rem;border:1px solid var(--outline-v);border-radius:var(--r)}
+.sl>span{display:flex;align-items:center;gap:.6rem}
+.sl.off{opacity:.45}
