@@ -22,7 +22,7 @@ export const pages = {
     M().innerHTML = `<h1>${esc(v?.boutique || 'Ma boutique')}</h1>${stats([['Commandes en cours', c.filter(x => OPEN.includes(x.statut)).length], ['Produits actifs', p.filter(x => x.actif).length], [`Stock faible (< ${LOW})`, low], ['Articles vendus', p.reduce((s, x) => s + x.ventes, 0)], ['Note moyenne', n ? `${note} / 5 (${n} avis)` : note]])}<div class=ac><a class=btn href="produit-ajouter.html">+ Ajouter un produit</a><a class="btn o" href="commandes.html">Voir les commandes</a></div>`;
   },
   produits({ user }) {
-    crud({ title: 'Mes produits', table: 'produits', del: true, addHref: 'produit-ajouter.html', rows: () => db.list('produits', { vendeur_id: user.id }), acts: r => [['m', 'Modifier', `produit-modifier.html?id=${encodeURIComponent(r.id)}`]], acts: r => r.actif === false ? [] : [['share', 'Partager']],
+    crud({ title: 'Mes produits', table: 'produits', del: true, addHref: 'produit-ajouter.html', rows: () => db.list('produits', { vendeur_id: user.id }), acts: r => [...(r.actif === false ? [] : [['share', 'Partager']]), ['m', 'Modifier', `produit-modifier.html?id=${encodeURIComponent(r.id)}`]],
       // Ouvre le menu de partage du téléphone (choix du groupe WhatsApp) ; à défaut, WhatsApp direct
       on: { share: async p => {
         const url = new URL('../boutique/produit.html?id=' + encodeURIComponent(p.id), location.href).href;
