@@ -84,7 +84,7 @@ export const pages = {
   async commandes({ user }) {
     const livreurs = await db.list('profils', { role: 'livreur', statut: 'actif' });
     crud({
-      title: 'Commandes', table: 'commandes', size: SIZE, rows: (f, s) => db.list('commandes', {}, { from: f, size: s }),
+      title: 'Commandes', table: 'commandes', size: SIZE, rows: (f, s) => db.list('commandes', qs('ref') ? { ref: qs('ref') } : {}, { from: f, size: s }),
       cols: [['Commande', r => `${esc(r.ref)}<br><small>${fd(r.cree_le)}</small>`], ['Client', r => `${esc(r.nom)}<br><small>${esc(r.tel)}</small>`], ['Total', r => fcfa(r.total)], ['Statut', r => badge(r.statut)],
         ['Livreur', r => `<select data-l="${esc(r.id)}" aria-label="Livreur"><option value="">—</option>${livreurs.map(l => `<option value="${esc(l.id)}"${l.id === r.livreur_id ? ' selected' : ''}>${esc(l.nom)}</option>`).join('')}</select>`],
         ['Changer le statut', r => `<select data-s="${esc(r.id)}" aria-label="Statut">${['attente', 'confirmee', 'preparation', 'livraison', 'livree', 'annulee'].map(s => `<option value="${s}"${s === r.statut ? ' selected' : ''}>${ST[s]}</option>`).join('')}</select>`]],

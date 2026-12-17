@@ -81,7 +81,10 @@ export const waText = o => ['*Commande Pi-Shop*', `N° ${o.ref}`, '',
   ...o.lignes.map(l => `- ${l.titre}${optTxt(l.options) ? ` (${optTxt(l.options)})` : ''} x${l.qte} : ${fcfa(l.prix * l.qte)}${l.note ? `\n  Note : ${l.note}` : ''}`),
   `Livraison : ${fcfa(o.livraison)}`, `*Total : ${fcfa(o.total)}*`, `Acompte : ${fcfa(o.acompte)}`, `Reste à payer : ${fcfa(o.solde)}`, '',
   `Client : ${o.nom}`, `Numéro client : ${o.tel}`, `Adresse : ${o.adresse}, ${o.zone}`,
-  `Créneau : ${String(o.date_creneau).slice(8, 10)}/${String(o.date_creneau).slice(5, 7)}, ${o.creneau?.libelle || ''}`].join('\n');
+  ...(o.lat && o.lng ? [`Position GPS : https://maps.google.com/?q=${o.lat},${o.lng}`] : []),
+  `Créneau : ${String(o.date_creneau).slice(8, 10)}/${String(o.date_creneau).slice(5, 7)}, ${o.creneau?.libelle || ''}`, '',
+  // Lien direct pour la boutique : connexion demandée, puis la commande s'affiche seule
+  `Ouvrir la commande : ${new URL(`${o.lignes[0]?.vendeur_id ? '/vendeur' : '/admin'}/commandes.html?ref=${encodeURIComponent(o.ref)}`, location.origin).href}`].join('\n');
 
 export const orderHtml = o => `<div class=card><div class=bar><h2>${esc(o.ref)}</h2>${badge(o.statut)}</div>${tlHtml(o)}
 <p>📅 ${fd(o.date_creneau)} · ${esc(o.creneau?.libelle || '')}<br>📍 ${esc(o.zone)} – ${esc(o.adresse)}${o.lat ? ` <a href="https://maps.google.com/?q=${o.lat},${o.lng}" target=_blank rel=noopener>(carte)</a>` : ''}</p>

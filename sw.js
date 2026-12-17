@@ -2,7 +2,7 @@
 // Pages : réseau d'abord (4 s) puis cache ; ressources statiques : cache puis mise à jour ; données publiques de la boutique :
 // réseau d'abord (3,5 s) puis dernière version reçue ; photos des produits : cache d'abord. Écritures et données privées : jamais interceptées.
 // Tous les chemins sont relatifs à l'emplacement du site (racine d'un domaine ou sous-dossier).
-const V = 'pishop-v5.3';                                   // coque de l'application (changer à chaque publication)
+const V = 'pishop-v5.4';                                   // coque de l'application (changer à chaque publication)
 const IMG = 'pishop-img', API = 'pishop-api', LIB = 'pishop-lib';   // caches conservés d'une version à l'autre
 const KEEP = [V, IMG, API, LIB];
 const U = p => new URL(p, self.registration.scope).href;

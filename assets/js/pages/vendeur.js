@@ -71,8 +71,8 @@ export const pages = {
     const el = M();
     let byId = {};
     crud({
-      title: 'Commandes à traiter', table: 'commandes',
-      rows: async () => { const [{ l, c }, p, P] = await Promise.all([data(user), db.list('paiements'), prodsById(user)]); byId = P; return c.map(o => ({ ...o, mes: l.filter(x => x.commande_id === o.id), ac: p.find(x => x.commande_id === o.id && x.type === 'acompte') })); },
+      title: qs('ref') ? `Commande ${esc(qs('ref'))}` : 'Commandes à traiter', table: 'commandes',
+      rows: async () => { const [{ l, c }, p, P] = await Promise.all([data(user), db.list('paiements'), prodsById(user)]); byId = P; return c.filter(o => !qs('ref') || o.ref === qs('ref')).map(o => ({ ...o, mes: l.filter(x => x.commande_id === o.id), ac: p.find(x => x.commande_id === o.id && x.type === 'acompte') })); },
       cols: [['Commande', r => esc(r.ref)], ['Date', r => fd(r.cree_le)], ['Client', r => `${esc(r.nom)}<br><small>${esc(r.tel)}</small>`], ['Mes articles', r => r.mes.map(x => prodCell(byId[x.produit_id], `${x.qte}× ${esc(x.titre)}`)).join('')], ['Acompte', r => r.ac ? `${fcfa(r.ac.montant)} ${badge(r.ac.statut)}<br><small>${esc([r.ac.moyen, r.ac.payeur, r.ac.ref_tx].filter(Boolean).join(' · '))}</small>` : '—'], ['Statut', r => badge(r.statut)]],
       acts: r => [...(r.ac?.preuve ? [['pv', 'Voir la preuve']] : []), ...(r.statut === 'attente' && r.ac?.statut === 'attente' ? [['ok', 'Argent reçu'], ['no', 'Refuser']] : []), ...(r.statut === 'confirmee' ? [['prep', 'Marquer en préparation']] : [])],
       on: {
