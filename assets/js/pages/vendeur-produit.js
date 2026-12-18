@@ -81,7 +81,7 @@ export async function productForm(user, id) {
   let photos = imgs.map(i => ({ id: i.id, url: i.url, vignette: i.vignette }));
   if (!photos.length && p?.image) photos = [{ url: p.image }];
   M().innerHTML = `<h1>${id ? 'Modifier' : 'Ajouter'} un produit</h1><form id=pf class=card>${F.map(f => field(f, p?.[f.k] ?? (f.k === 'boutique_id' ? boutiques[0].id : undefined))).join('')}
-<h2>Photos <small class=mu>(${MAX_PHOTOS} maximum, réduites et converties en WebP)</small></h2><div class=phs id=ph></div><label class=fl>Ajouter des photos<input type=file id=im accept="image/*" multiple></label>
+<h2>Photos <small class=mu>(${MAX_PHOTOS} maximum, réduites et converties en WebP)</small></h2><div class=phs id=ph></div><label class="btn s o">+ Photo<input type=file id=im accept="image/*" multiple hidden></label>
 <h2>Variantes <small class=mu>(couleur / taille)</small></h2><p class=mu>Cochez les couleurs et les tailles disponibles, puis indiquez le stock de chaque ligne. Le stock total est la somme des lignes.</p>
 <fieldset><legend>Couleurs</legend><div id=cks></div></fieldset>
 <label class=fl>Type de tailles<select id=tt><option value="">Aucune</option><option value=vetement>Vêtement</option><option value=chaussure>Chaussure</option></select></label><fieldset id=tkf><legend>Tailles en stock</legend><div id=tks></div></fieldset>

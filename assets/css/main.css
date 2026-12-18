@@ -624,6 +624,3 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;min-
 .pc .ac a.btn.s{flex:1;width:auto}
 .pc .ac button.btn.s{flex:none;width:44px;padding:0;justify-content:center;display:inline-flex;align-items:center}
 
-/* Bouton d'ajout d'images */
-input[type=file]{width:100%;padding:.9rem;border:2px dashed #4313e0;border-radius:12px;background:transparent;font-size:.85rem;color:var(--mu);text-align:center;cursor:pointer}
-input[type=file]::file-selector-button{display:block;width:100%;margin:0 0 .6rem;padding:.75rem;border:0;border-radius:10px;background:#4313e0;color:#fff;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
